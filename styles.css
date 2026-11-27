@@ -447,3 +447,53 @@ img { max-width: 100%; display: block; }
   .spin-inner { grid-template-columns: 1fr 1.1fr; align-items: center; gap: var(--s-7); }
   .spin { padding: var(--s-5); }
 }
+
+/* =========================================================
+   9. OFFRES
+   ========================================================= */
+.offers { border-top: 1px solid var(--c-line); }
+
+.offer-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.offer {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  padding: var(--s-5) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.offer-num {
+  font-family: var(--ff-title);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--c-accent);
+}
+.offer h3 { font-size: var(--fs-h3); }
+.offer p { color: var(--c-muted); }
+.offer-list {
+  list-style: none;
+  margin: auto 0 0;            /* colle la liste en bas de la carte */
+  padding: var(--s-3) 0 0;
+  border-top: 1px solid var(--c-line);
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--fs-small);
+}
+.offer-list li::before { content: "— "; color: var(--c-muted); }
+
+.offers-cta { margin-top: var(--s-5); display: flex; justify-content: center; }
+
+@media (min-width: 768px) {
+  .offer-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+}
+@media (min-width: 1100px) {
+  .offer-grid { grid-template-columns: repeat(4, 1fr); }
+  .offer h3 { min-height: 2.1em; }   /* titres sur 2 lignes alignés entre cartes */
+}
