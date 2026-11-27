@@ -1,0 +1,81 @@
+# DESIGN.md — Homepage « Studio Prisme » (nom provisoire)
+
+## 1. Positionnement
+- **Qui** : créateur de contenus IA pour les marques.
+- **Cible** : marques de mode (en priorité), de déco et d'objets, de boissons (vin, bière, limonade).
+- **Objectif n°1** : faire voir le portfolio. Le CTA principal est toujours « Voir le portfolio ».
+- **Arguments** : *moins cher qu'un shooting* et *créativité illimitée*.
+- **Ton** : moderne, énergique, créatif, direct. Tutoiement interdit : on vouvoie les marques.
+
+## 2. Structure de la homepage (une section à la fois)
+1. **Header** : logo texte, navigation par ancres, CTA « Voir le portfolio »
+2. **Hero** : accroche, sous-titre (les deux arguments), CTA principal et CTA secondaire « Voir les offres », visuel mode en avant
+3. **Portfolio** : grille filtrable (Tous / Mode / Déco / Boissons), avec « Mode » mis en avant
+4. **Offres** : 4 cartes (Photos produit IA, Vidéos & reels IA, Mannequins virtuels, Campagnes complètes)
+5. **Tarifs** : 3 formules (Essentiel / Collection / Campagne), avec des prix « à partir de »
+6. **FAQ** : accordéon `<details>` (droits d'usage, qualité, délais, retouches, fichiers sources)
+7. **Footer** : contact (email et Instagram), mentions
+
+## 3. Couleurs (tokens CSS sur `:root`)
+| Token | Valeur | Usage |
+|---|---|---|
+| `--c-bg` | `#FFFBF5` | fond principal (crème chaud) |
+| `--c-ink` | `#16131F` | texte, fonds sombres |
+| `--c-muted` | `#5E5873` | texte secondaire |
+| `--c-primary` | `#FF4D6D` | corail-rose : CTA, accents |
+| `--c-primary-ink` | `#FFFFFF` | texte sur primary |
+| `--c-violet` | `#7B5CFF` | accent n°2, dégradés |
+| `--c-yellow` | `#FFD23F` | surlignages, badges |
+| `--c-mint` | `#2EC4B6` | accent n°3 (boissons) |
+| `--c-surface` | `#FFFFFF` | cartes |
+| `--c-line` | `#E9E3F2` | bordures |
+
+- Dégradé signature : `linear-gradient(120deg, var(--c-primary), var(--c-violet))`.
+- Une seule couleur vive dominante par section. Les autres couleurs servent d'accents.
+- Contraste texte ≥ 4.5:1 (le texte blanc sur `--c-primary` est réservé aux boutons en gras ≥ 16px).
+
+## 4. Typographie (Google Fonts)
+- **Titres** : `Space Grotesk` 700, avec un letter-spacing de -0.02em
+- **Texte** : `Inter` 400 / 500 / 600
+- Échelle fluide :
+  - `--fs-hero` : `clamp(2.5rem, 6vw + 1rem, 5.5rem)`
+  - `--fs-h2` : `clamp(2rem, 3vw + 1rem, 3.5rem)`
+  - `--fs-h3` : `1.375rem`
+  - `--fs-body` : `1.0625rem` (17px), line-height 1.6
+  - `--fs-small` : `0.875rem`
+
+## 5. Espacements et mise en page
+- Échelle : `--s-1` 4px · `--s-2` 8px · `--s-3` 16px · `--s-4` 24px · `--s-5` 32px · `--s-6` 48px · `--s-7` 72px · `--s-8` 112px
+- Conteneur : `max-width: 1200px`, gouttière de **20px** sur mobile et de 32px à partir de 768px
+- Padding vertical des sections : `--s-7` sur mobile, `--s-8` sur desktop
+- Rayons : `--r-sm` 10px · `--r-md` 18px · `--r-lg` 28px · `--r-pill` 999px
+- Ombre : `--shadow: 0 10px 30px -12px rgb(22 19 31 / .18)`
+
+## 6. Points de rupture (mobile first)
+- Base : **390px** (référence mobile)
+- `@media (min-width: 768px)` : tablette
+- `@media (min-width: 1100px)` : desktop. Référence de vérification : **1440px**
+- Pas de scroll horizontal, quelle que soit la largeur.
+
+## 7. Composants
+- **Bouton primaire** : fond `--c-primary`, texte blanc, `--r-pill`, padding 14px × 26px, 600. Au survol : légère montée (`translateY(-2px)`) et ombre.
+- **Bouton secondaire** : fond transparent, bordure 2px `--c-ink`, `--r-pill`.
+- **Badge** : fond `--c-yellow`, texte `--c-ink`, `--fs-small`, `--r-pill`.
+- **Carte** : fond `--c-surface`, bordure 1px `--c-line`, `--r-md`, padding `--s-5`.
+- **Filtre portfolio** : rangée de pastilles. La pastille active est en `--c-ink` avec un texte blanc.
+- **Focus** : `outline: 3px solid var(--c-violet); outline-offset: 3px` sur tous les éléments interactifs.
+
+## 8. Images
+- Placeholders en attendant les vrais visuels : blocs en dégradé de couleurs avec un libellé (pas d'images externes).
+- Ratios : portfolio en 4:5 (mode) et 1:1, hero en 4:5.
+- Pour les vraies images : `loading="lazy"` (sauf le hero), un `alt` descriptif et le format WebP.
+
+## 9. Fichiers
+- `index.html` : HTML sémantique (`header`, `main`, `section[id]`, `footer`)
+- `styles.css` : tokens, puis base, puis composants, puis sections
+- Pas de framework. Le JS se limite à l'éventuel filtre du portfolio.
+
+## 10. Méthode
+- Une section à la fois.
+- Vérification à 390px et à 1440px avant de valider.
+- Un commit après chaque étape.
