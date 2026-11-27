@@ -12,10 +12,11 @@
 1. **Header** : logo texte, navigation par ancres, CTA « Voir le portfolio »
 2. **Hero** : accroche, sous-titre (les deux arguments), CTA principal et CTA secondaire « Voir les offres », visuel mode en avant
 3. **Portfolio** : grille filtrable (Tous / Mode / Déco / Joaillerie), avec « Mode » mis en avant
-4. **Offres** : 4 cartes (Photos produit IA, Vidéos & reels IA, Mannequins virtuels, Campagnes complètes)
-5. **Tarifs** : 3 formules (Essentiel / Collection / Campagne), avec des prix « à partir de »
-6. **FAQ** : accordéon `<details>` (droits d'usage, qualité, délais, retouches, fichiers sources)
-7. **Footer** : contact (email et Instagram), mentions
+4. **Vue 360°** : visionneuse d'objet tournant (glisser, flèches du clavier, rotation automatique au repos, coupée si `prefers-reduced-motion`). Un sélecteur propose Sac / Flacon / Écrin. Pour afficher une vraie rotation, on fournit une séquence d'images (`data-frames="images/objet-{n}.webp" data-count="36"`, de préférence 36 vues tous les 10°, sur fond uni `--c-surface`). En attendant, un volume 3D neutre s'affiche.
+5. **Offres** : 4 cartes (Photos produit IA, Vidéos & reels IA, Mannequins virtuels, Campagnes complètes)
+6. **Tarifs** : 3 formules (Essentiel / Collection / Campagne), avec des prix « à partir de »
+7. **FAQ** : accordéon `<details>` (droits d'usage, qualité, délais, retouches, fichiers sources)
+8. **Footer** : contact (email et Instagram), mentions
 
 ## 3. Couleurs (tokens CSS sur `:root`)
 | Token | Valeur | Usage |

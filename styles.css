@@ -62,6 +62,7 @@ h1, h2, h3 {
 p { margin: 0; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--c-ink); outline-offset: 3px; }
 
 .container {
@@ -317,4 +318,132 @@ img { max-width: 100%; display: block; }
   .work-featured { grid-column: span 2; grid-row: span 2; }
   .work-featured .work-media { aspect-ratio: auto; flex: 1; }
   .work-featured { grid-template-rows: 1fr auto auto; }
+}
+
+/* =========================================================
+   8. VUE 360°
+   ========================================================= */
+.spin-section { border-top: 1px solid var(--c-line); }
+.spin-inner { display: grid; gap: var(--s-5); }
+.spin-head { margin-bottom: 0; }
+
+.spin-picker {
+  margin-top: var(--s-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.spin {
+  margin: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+  cursor: grab;
+  touch-action: pan-y;           /* le scroll vertical reste possible sur mobile */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.spin.is-dragging { cursor: grabbing; }
+.spin:focus-visible { outline-offset: 4px; }
+
+.spin-stage {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  overflow: hidden;
+}
+.spin-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.spin-shadow {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  width: 46%;
+  height: 7%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 20 20 / .16), transparent);
+  pointer-events: none;
+}
+.spin-hint {
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+
+/* --- Objet 3D provisoire (remplacé par la séquence d'images) --- */
+/* Toutes les dimensions sont en cqw (% de la largeur de la scène) */
+.spin-stage { container-type: inline-size; }
+.spin-box {
+  --w: 50cqw; --h: 40cqw; --d: 20cqw;   /* largeur, hauteur, profondeur */
+  --angle: 0deg;
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  bottom: 17cqw;
+  left: calc(50% - var(--w) / 2);
+  transform-style: preserve-3d;
+  transform: rotateX(-12deg) rotateY(var(--angle));
+}
+.spin[data-object="sac"]    .spin-box { --w: 50cqw; --h: 40cqw; --d: 20cqw; }
+.spin[data-object="flacon"] .spin-box { --w: 24cqw; --h: 56cqw; --d: 24cqw; }
+.spin[data-object="ecrin"]  .spin-box { --w: 30cqw; --h: 22cqw; --d: 30cqw; }
+
+.face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--c-ph-2);
+  border: 1px solid rgb(20 20 20 / .06);
+  backface-visibility: hidden;
+}
+/* Faces avant / arrière : w × h */
+.f-front, .f-back {
+  width: var(--w); height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+}
+.f-front { transform: translateZ(calc(var(--d) / 2)); }
+.f-back  { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); background: var(--c-ph-3); }
+/* Faces latérales : d × h */
+.f-right, .f-left {
+  width: var(--d); height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+  background: var(--c-ph-3);
+}
+.f-right { transform: rotateY(90deg)  translateZ(calc(var(--w) / 2)); }
+.f-left  { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+/* Faces haut / bas : w × d */
+.f-top, .f-bottom {
+  width: var(--w); height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2);
+  background: var(--c-ph-1);
+}
+.f-top    { transform: rotateX(90deg)  translateZ(calc(var(--h) / 2)); }
+.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+/* Marque sur la face avant pour lire la rotation */
+.f-front::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 22%;
+  width: 18%; aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 2px solid var(--c-ink);
+  background: linear-gradient(90deg, var(--c-ink) 50%, transparent 50%);
+  opacity: .55;
+}
+
+@media (min-width: 1100px) {
+  .spin-inner { grid-template-columns: 1fr 1.1fr; align-items: center; gap: var(--s-7); }
+  .spin { padding: var(--s-5); }
 }

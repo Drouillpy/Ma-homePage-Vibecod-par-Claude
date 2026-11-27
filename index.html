@@ -133,6 +133,46 @@
         </ul>
       </div>
     </section>
+
+    <!-- ===== 360° ===== -->
+    <section id="vue-360" class="section spin-section" aria-labelledby="spin-title">
+      <div class="container spin-inner">
+        <div class="section-head spin-head">
+          <p class="eyebrow">Vue 360°</p>
+          <h2 id="spin-title">Vos objets, sous <span class="text-accent">tous</span> les angles.</h2>
+          <p class="section-lead">
+            Des rotations 360° générées à partir de quelques photos. Vos clients font tourner le produit
+            comme en boutique, sur votre site ou votre fiche produit.
+          </p>
+          <div class="spin-picker" role="group" aria-label="Choisir un objet">
+            <button type="button" class="filter is-active" aria-pressed="true" data-object="sac">Sac</button>
+            <button type="button" class="filter" aria-pressed="false" data-object="flacon">Flacon</button>
+            <button type="button" class="filter" aria-pressed="false" data-object="ecrin">Écrin</button>
+          </div>
+        </div>
+
+        <!--
+          Pour une vraie rotation : ajouter data-frames et data-count, par ex.
+          data-frames="images/sac/sac-{n}.webp" data-count="36"
+          ({n} = 01, 02 … 36). Sans ces attributs, un objet 3D provisoire s'affiche.
+        -->
+        <figure class="spin" data-object="sac" tabindex="0"
+                role="slider" aria-label="Rotation de l'objet" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-valuetext="0 degré">
+          <div class="spin-stage">
+            <div class="spin-box" aria-hidden="true">
+              <span class="face f-front"></span><span class="face f-back"></span>
+              <span class="face f-right"></span><span class="face f-left"></span>
+              <span class="face f-top"></span><span class="face f-bottom"></span>
+            </div>
+            <img class="spin-img" alt="" hidden>
+            <span class="spin-shadow" aria-hidden="true"></span>
+          </div>
+          <figcaption class="spin-hint">
+            <span aria-hidden="true">⟲</span> Glissez pour faire tourner · flèches du clavier
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <script src="script.js" defer></script>
