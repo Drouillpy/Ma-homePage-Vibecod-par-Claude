@@ -5,8 +5,8 @@
 - **Cible** : marques de mode (en priorité), de déco et d'objets, de joaillerie (bijoux, montres, accessoires précieux).
 - **Objectif n°1** : faire voir le portfolio. Le CTA principal est toujours « Voir le portfolio ».
 - **Arguments** : *moins cher qu'un shooting* et *créativité illimitée*.
-- **Ton** : moderne, sobre, direct. On vouvoie les marques.
-- **Principe visuel** : l'interface reste neutre, et c'est le portfolio qui apporte la couleur. Rien dans l'interface ne doit concurrencer les visuels.
+- **Ton** : luxe discret, précis, élégant. On vouvoie les marques.
+- **Principe visuel (v2 « luxe sobre »)** : l'esthétique d'une maison de joaillerie ou de couture. Fond ivoire, encre profonde, une serif fine pour les titres, des majuscules espacées pour les petits libellés, des filets d'un pixel et des angles droits. L'interface reste en retrait et c'est le portfolio qui apporte la couleur.
 
 ## 2. Structure de la homepage (une section à la fois)
 1. **Header** : logo texte, navigation par ancres, CTA « Voir le portfolio »
@@ -22,35 +22,37 @@
 ## 3. Couleurs (tokens CSS sur `:root`)
 | Token | Valeur | Usage |
 |---|---|---|
-| `--c-bg` | `#F7F6F3` | fond principal (blanc cassé chaud) |
-| `--c-ink` | `#141414` | texte, fonds sombres |
-| `--c-muted` | `#6B6862` | texte secondaire |
-| `--c-primary` | `#141414` | CTA (boutons couleur encre) |
-| `--c-primary-ink` | `#FFFFFF` | texte sur primary |
-| `--c-accent` | `#8A7560` | taupe : un mot en italique dans un titre, rien de plus |
-| `--c-surface` | `#FFFFFF` | cartes |
-| `--c-line` | `#E3E0DA` | bordures |
-| `--c-ph-1/2/3` | `#E6E2DC` / `#D9D4CC` / `#CCC6BC` | placeholders d'images |
+| `--c-bg` | `#F5F1EA` | fond principal (ivoire) |
+| `--c-ink` | `#121110` | texte, boutons, fonds sombres |
+| `--c-muted` | `#6B655C` | texte secondaire |
+| `--c-primary` | `#121110` | CTA |
+| `--c-primary-ink` | `#F5F1EA` | texte sur primary |
+| `--c-accent` | `#7D6340` | bronze doré : mot en italique, numéros, libellés de section |
+| `--c-hairline` | `#B49A6E` | filets décoratifs dorés (jamais pour du texte) |
+| `--c-surface` | `#FBF9F5` | cartes |
+| `--c-line` | `#E4DDD1` | bordures |
+| `--c-ph-1/2/3` | `#E8E1D5` / `#DDD4C5` / `#CFC5B4` | placeholders d'images |
 
-- Aucune couleur vive, aucun dégradé, aucune ombre décorative dans l'interface.
-- L'accent taupe est utilisé avec parcimonie, une fois par section au maximum.
-- Contraste texte ≥ 4.5:1.
+- Aucune couleur vive, aucun dégradé, aucune ombre décorative.
+- L'or n'est jamais utilisé en aplat : seulement pour du texte en italique et des filets fins.
+- Contraste texte ≥ 4.5:1 (le bronze `#7D6340` sur ivoire est autour de 5:1).
 
 ## 4. Typographie (Google Fonts)
-- **Titres** : `Space Grotesk` 700, avec un letter-spacing de -0.02em
-- **Texte** : `Inter` 400 / 500 / 600
+- **Titres** : `Cormorant Garamond` 500 (italique 400 pour les mots en accent), letter-spacing -0.01em
+- **Texte** : `Inter` 400 / 500
+- **Libellés** (eyebrow, boutons, navigation, filtres) : Inter 500 en MAJUSCULES, letter-spacing de 0.16 à 0.22em, 11 à 12px
 - Échelle fluide :
-  - `--fs-hero` : `clamp(2.5rem, 4vw + 1rem, 4.5rem)`
-  - `--fs-h2` : `clamp(2rem, 3vw + 1rem, 3.5rem)`
-  - `--fs-h3` : `1.375rem`
-  - `--fs-body` : `1.0625rem` (17px), line-height 1.6
-  - `--fs-small` : `0.875rem`
+  - `--fs-hero` : `clamp(3rem, 4.6vw + 1rem, 5.5rem)`
+  - `--fs-h2` : `clamp(2.25rem, 3vw + 1rem, 4rem)`
+  - `--fs-h3` : `1.625rem`
+  - `--fs-body` : `1rem`, line-height 1.7
+  - `--fs-small` : `0.8125rem`
 
 ## 5. Espacements et mise en page
 - Échelle : `--s-1` 4px · `--s-2` 8px · `--s-3` 16px · `--s-4` 24px · `--s-5` 32px · `--s-6` 48px · `--s-7` 72px · `--s-8` 112px
 - Conteneur : `max-width: 1200px`, gouttière de **20px** sur mobile et de 32px à partir de 768px
 - Padding vertical des sections : `--s-7` sur mobile, `--s-8` sur desktop
-- Rayons : `--r-sm` 10px · `--r-md` 18px · `--r-lg` 28px · `--r-pill` 999px
+- Rayons : **0 partout** (angles droits). Seuls le logo et l'ombre de la vue 360° restent ronds.
 - Ombre : `--shadow: 0 10px 30px -12px rgb(22 19 31 / .18)`, réservée aux éléments flottants (menus), jamais pour décorer
 
 ## 6. Points de rupture (mobile first)
@@ -60,11 +62,12 @@
 - Pas de scroll horizontal, quelle que soit la largeur.
 
 ## 7. Composants
-- **Bouton primaire** : fond `--c-ink`, texte blanc, `--r-pill`, padding 14px × 26px, 600. Au survol : fond `#333`.
-- **Bouton secondaire** : fond transparent, bordure 2px `--c-line`, qui passe en `--c-ink` au survol.
-- **Badge** : fond `--c-surface`, bordure 1px `--c-line`, texte `--c-muted`, `--fs-small`.
-- **Carte** : fond `--c-surface`, bordure 1px `--c-line`, `--r-md`, padding `--s-5`.
-- **Filtre portfolio** : rangée de pastilles. La pastille active est en `--c-ink` avec un texte blanc.
+- **Bouton primaire** : fond `--c-ink`, texte ivoire, angles droits, MAJUSCULES espacées de 12px, padding 18px × 34px. Au survol : fond `#2B2825`.
+- **Bouton secondaire** : fond transparent, filet 1px `--c-ink`. Au survol : fond `--c-ink` et texte ivoire.
+- **Badge / eyebrow** : texte en MAJUSCULES espacées, précédé d'un filet doré de 32px, sans fond.
+- **Carte** : fond `--c-surface`, filet 1px `--c-line`, angles droits.
+- **Filtre portfolio** : onglets texte en MAJUSCULES. L'onglet actif est en `--c-ink`, souligné d'un filet 1px.
+- **Logo** : nom en Cormorant, MAJUSCULES espacées, sans pictogramme.
 - **Focus** : `outline: 2px solid var(--c-ink); outline-offset: 3px` sur tous les éléments interactifs.
 
 ## 8. Images
