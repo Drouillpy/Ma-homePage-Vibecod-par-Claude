@@ -2,7 +2,7 @@
 
 ## 1. Positionnement
 - **Qui** : créateur de contenus IA pour les marques.
-- **Cible** : marques de mode (en priorité), de déco et d'objets, de boissons (vin, bière, limonade).
+- **Cible** : marques de mode (en priorité), de déco et d'objets, de joaillerie (bijoux, montres, accessoires précieux).
 - **Objectif n°1** : faire voir le portfolio. Le CTA principal est toujours « Voir le portfolio ».
 - **Arguments** : *moins cher qu'un shooting* et *créativité illimitée*.
 - **Ton** : moderne, sobre, direct. On vouvoie les marques.
@@ -11,7 +11,7 @@
 ## 2. Structure de la homepage (une section à la fois)
 1. **Header** : logo texte, navigation par ancres, CTA « Voir le portfolio »
 2. **Hero** : accroche, sous-titre (les deux arguments), CTA principal et CTA secondaire « Voir les offres », visuel mode en avant
-3. **Portfolio** : grille filtrable (Tous / Mode / Déco / Boissons), avec « Mode » mis en avant
+3. **Portfolio** : grille filtrable (Tous / Mode / Déco / Joaillerie), avec « Mode » mis en avant
 4. **Offres** : 4 cartes (Photos produit IA, Vidéos & reels IA, Mannequins virtuels, Campagnes complètes)
 5. **Tarifs** : 3 formules (Essentiel / Collection / Campagne), avec des prix « à partir de »
 6. **FAQ** : accordéon `<details>` (droits d'usage, qualité, délais, retouches, fichiers sources)
