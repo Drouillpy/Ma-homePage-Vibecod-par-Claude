@@ -5,7 +5,8 @@
 - **Cible** : marques de mode (en priorité), de déco et d'objets, de boissons (vin, bière, limonade).
 - **Objectif n°1** : faire voir le portfolio. Le CTA principal est toujours « Voir le portfolio ».
 - **Arguments** : *moins cher qu'un shooting* et *créativité illimitée*.
-- **Ton** : moderne, énergique, créatif, direct. Tutoiement interdit : on vouvoie les marques.
+- **Ton** : moderne, sobre, direct. On vouvoie les marques.
+- **Principe visuel** : l'interface reste neutre, et c'est le portfolio qui apporte la couleur. Rien dans l'interface ne doit concurrencer les visuels.
 
 ## 2. Structure de la homepage (une section à la fois)
 1. **Header** : logo texte, navigation par ancres, CTA « Voir le portfolio »
@@ -19,20 +20,19 @@
 ## 3. Couleurs (tokens CSS sur `:root`)
 | Token | Valeur | Usage |
 |---|---|---|
-| `--c-bg` | `#FFFBF5` | fond principal (crème chaud) |
-| `--c-ink` | `#16131F` | texte, fonds sombres |
-| `--c-muted` | `#5E5873` | texte secondaire |
-| `--c-primary` | `#FF4D6D` | corail-rose : CTA, accents |
+| `--c-bg` | `#F7F6F3` | fond principal (blanc cassé chaud) |
+| `--c-ink` | `#141414` | texte, fonds sombres |
+| `--c-muted` | `#6B6862` | texte secondaire |
+| `--c-primary` | `#141414` | CTA (boutons couleur encre) |
 | `--c-primary-ink` | `#FFFFFF` | texte sur primary |
-| `--c-violet` | `#7B5CFF` | accent n°2, dégradés |
-| `--c-yellow` | `#FFD23F` | surlignages, badges |
-| `--c-mint` | `#2EC4B6` | accent n°3 (boissons) |
+| `--c-accent` | `#8A7560` | taupe : un mot en italique dans un titre, rien de plus |
 | `--c-surface` | `#FFFFFF` | cartes |
-| `--c-line` | `#E9E3F2` | bordures |
+| `--c-line` | `#E3E0DA` | bordures |
+| `--c-ph-1/2/3` | `#E6E2DC` / `#D9D4CC` / `#CCC6BC` | placeholders d'images |
 
-- Dégradé signature : `linear-gradient(120deg, var(--c-primary), var(--c-violet))`.
-- Une seule couleur vive dominante par section. Les autres couleurs servent d'accents.
-- Contraste texte ≥ 4.5:1 (le texte blanc sur `--c-primary` est réservé aux boutons en gras ≥ 16px).
+- Aucune couleur vive, aucun dégradé, aucune ombre décorative dans l'interface.
+- L'accent taupe est utilisé avec parcimonie, une fois par section au maximum.
+- Contraste texte ≥ 4.5:1.
 
 ## 4. Typographie (Google Fonts)
 - **Titres** : `Space Grotesk` 700, avec un letter-spacing de -0.02em
@@ -49,7 +49,7 @@
 - Conteneur : `max-width: 1200px`, gouttière de **20px** sur mobile et de 32px à partir de 768px
 - Padding vertical des sections : `--s-7` sur mobile, `--s-8` sur desktop
 - Rayons : `--r-sm` 10px · `--r-md` 18px · `--r-lg` 28px · `--r-pill` 999px
-- Ombre : `--shadow: 0 10px 30px -12px rgb(22 19 31 / .18)`
+- Ombre : `--shadow: 0 10px 30px -12px rgb(22 19 31 / .18)`, réservée aux éléments flottants (menus), jamais pour décorer
 
 ## 6. Points de rupture (mobile first)
 - Base : **390px** (référence mobile)
@@ -58,15 +58,15 @@
 - Pas de scroll horizontal, quelle que soit la largeur.
 
 ## 7. Composants
-- **Bouton primaire** : fond `--c-primary`, texte blanc, `--r-pill`, padding 14px × 26px, 600. Au survol : légère montée (`translateY(-2px)`) et ombre.
-- **Bouton secondaire** : fond transparent, bordure 2px `--c-ink`, `--r-pill`.
-- **Badge** : fond `--c-yellow`, texte `--c-ink`, `--fs-small`, `--r-pill`.
+- **Bouton primaire** : fond `--c-ink`, texte blanc, `--r-pill`, padding 14px × 26px, 600. Au survol : fond `#333`.
+- **Bouton secondaire** : fond transparent, bordure 2px `--c-line`, qui passe en `--c-ink` au survol.
+- **Badge** : fond `--c-surface`, bordure 1px `--c-line`, texte `--c-muted`, `--fs-small`.
 - **Carte** : fond `--c-surface`, bordure 1px `--c-line`, `--r-md`, padding `--s-5`.
 - **Filtre portfolio** : rangée de pastilles. La pastille active est en `--c-ink` avec un texte blanc.
-- **Focus** : `outline: 3px solid var(--c-violet); outline-offset: 3px` sur tous les éléments interactifs.
+- **Focus** : `outline: 2px solid var(--c-ink); outline-offset: 3px` sur tous les éléments interactifs.
 
 ## 8. Images
-- Placeholders en attendant les vrais visuels : blocs en dégradé de couleurs avec un libellé (pas d'images externes).
+- Placeholders en attendant les vrais visuels : blocs gris-beige unis avec un libellé (pas d'images externes).
 - Ratios : portfolio en 4:5 (mode) et 1:1, hero en 4:5.
 - Pour les vraies images : `loading="lazy"` (sauf le hero), un `alt` descriptif et le format WebP.
 
