@@ -230,3 +230,91 @@ img { max-width: 100%; display: block; }
   }
   .hero-visual { max-width: none; }
 }
+
+/* =========================================================
+   6. SECTIONS — commun
+   ========================================================= */
+.section { padding-block: var(--s-7); }
+@media (min-width: 1100px) { .section { padding-block: var(--s-8); } }
+
+.section-head { display: grid; gap: var(--s-3); max-width: 720px; margin-bottom: var(--s-5); }
+.section-head h2 { font-size: var(--fs-h2); }
+.section-lead { color: var(--c-muted); }
+.eyebrow {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* =========================================================
+   7. PORTFOLIO
+   ========================================================= */
+.portfolio { border-top: 1px solid var(--c-line); }
+
+.filters {
+  display: flex;
+  gap: var(--s-2);
+  overflow-x: auto;              /* défile si l'écran est trop étroit */
+  scrollbar-width: none;
+  margin-bottom: var(--s-5);
+  padding-block: 2px;            /* laisse la place au focus */
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  flex: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--c-ink);
+  background: transparent;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.filter:hover { border-color: var(--c-ink); }
+.filter.is-active { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-4) var(--s-3);
+}
+.work { display: grid; gap: var(--s-1); align-content: start; }
+.work[hidden] { display: none; }
+.work-media {
+  aspect-ratio: 4 / 5;
+  align-items: flex-start;
+  margin-bottom: var(--s-2);
+  padding: var(--s-2);
+}
+.work-tag {
+  background: rgb(255 255 255 / .85);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+}
+.work-title { font-weight: 600; line-height: 1.3; }
+.work-meta { font-size: var(--fs-small); color: var(--c-muted); }
+
+/* Mobile : le projet mis en avant prend toute la largeur */
+.work-featured { grid-column: 1 / -1; }
+
+@media (min-width: 768px) {
+  .work-grid { grid-template-columns: repeat(3, 1fr); gap: var(--s-5) var(--s-4); }
+  .work-media { padding: var(--s-3); }
+}
+@media (min-width: 1100px) {
+  .work-grid { grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; }
+  /* Desktop : le projet mis en avant occupe 2 colonnes × 2 rangées */
+  .work-featured { grid-column: span 2; grid-row: span 2; }
+  .work-featured .work-media { aspect-ratio: auto; flex: 1; }
+  .work-featured { grid-template-rows: 1fr auto auto; }
+}
