@@ -16,7 +16,8 @@
 5. **Offres** : 4 cartes (Photos produit IA, Vidéos & reels IA, Mannequins virtuels, Campagnes complètes)
 6. **Tarifs** : 3 formules (Essentiel / Collection / Campagne), avec des prix « à partir de »
 7. **FAQ** : accordéon `<details>` (droits d'usage, qualité, délais, retouches, fichiers sources)
-8. **Footer** : contact (email et Instagram), mentions
+8. **Contact** : formulaire (nom, marque, email, secteur, formule, message). Les boutons « Demander un devis » des tarifs présélectionnent la formule. Sans `data-endpoint`, le formulaire ouvre la messagerie avec le message pré-rempli ; avec un endpoint (Formspree…), il envoie directement.
+9. **Footer** : fond `--c-ink`, logo, plan du site, Instagram et LinkedIn, mentions légales
 
 ## 3. Couleurs (tokens CSS sur `:root`)
 | Token | Valeur | Usage |

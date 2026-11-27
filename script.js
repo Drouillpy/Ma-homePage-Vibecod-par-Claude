@@ -139,3 +139,85 @@ if (spin) {
   loadFrames(spin.dataset.frames, Number(spin.dataset.count));
   render();
 }
+
+// ---------------------------------------------------------------
+// Tarifs → Contact : pré-sélectionne la formule choisie
+// ---------------------------------------------------------------
+const planSelect = document.getElementById('f-plan');
+document.querySelectorAll('[data-plan]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (planSelect) planSelect.value = link.dataset.plan;
+  });
+});
+
+// ---------------------------------------------------------------
+// Formulaire de contact
+// - data-endpoint renseigné (Formspree, etc.) : envoi direct
+// - sinon : ouvre la messagerie avec le message pré-rempli
+// ---------------------------------------------------------------
+const form = document.querySelector('.contact-form');
+
+if (form) {
+  const status = form.querySelector('.form-status');
+  const submitBtn = form.querySelector('[type="submit"]');
+
+  const setStatus = (text, isError = false) => {
+    status.textContent = text;
+    status.classList.toggle('is-error', isError);
+  };
+
+  // Efface l'erreur d'un champ dès qu'on le corrige
+  form.addEventListener('input', (e) => {
+    if (e.target.checkValidity()) e.target.removeAttribute('aria-invalid');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const invalid = [...form.elements].filter((el) => el.willValidate && !el.checkValidity());
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (invalid.length) {
+      invalid.forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      invalid[0].focus();
+      setStatus('Merci de remplir les champs indiqués (email valide requis).', true);
+      return;
+    }
+
+    const data = new FormData(form);
+    const endpoint = form.dataset.endpoint;
+
+    if (!endpoint) {
+      const subject = `Demande de devis — ${data.get('marque')}`;
+      const body = [
+        `Nom : ${data.get('nom')}`,
+        `Marque : ${data.get('marque')}`,
+        `Email : ${data.get('email')}`,
+        `Secteur : ${data.get('secteur')}`,
+        `Formule : ${data.get('formule')}`,
+        '',
+        data.get('message'),
+      ].join('\n');
+      window.location.href =
+        `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus('Votre messagerie va s\'ouvrir avec votre demande pré-remplie.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setStatus('Envoi en cours…');
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      setStatus('Merci ! Votre demande est bien envoyée, je vous réponds sous 24 h.');
+    } catch {
+      setStatus(`L'envoi a échoué. Écrivez-moi directement à ${form.dataset.mailto}.`, true);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}

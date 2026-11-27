@@ -632,3 +632,124 @@ img { max-width: 100%; display: block; }
   .faq-inner { grid-template-columns: 1fr 1.5fr; gap: var(--s-7); align-items: start; }
   .faq-head { position: sticky; top: calc(var(--header-h) + var(--s-5)); }
 }
+
+/* =========================================================
+   12. CONTACT
+   ========================================================= */
+.contact { border-top: 1px solid var(--c-line); }
+.contact-inner { display: grid; gap: var(--s-5); }
+.contact-head { margin-bottom: 0; }
+
+.contact-direct {
+  list-style: none;
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.contact-direct li { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+.contact-direct span {
+  min-width: 6.5em;
+  font-size: var(--fs-small);
+  color: var(--c-muted);
+}
+.contact-direct a { font-weight: 500; text-underline-offset: 3px; }
+
+.contact-form {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-md);
+  padding: var(--s-5) var(--s-4);
+  display: grid;
+  gap: var(--s-4);
+}
+.field-row { display: grid; gap: var(--s-4); }
+.field { display: grid; gap: var(--s-2); }
+.field label { font-size: var(--fs-small); font-weight: 600; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;              /* 16px : pas de zoom auto sur iOS */
+  color: var(--c-ink);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  transition: border-color .2s;
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--c-ink) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--c-ink) 50%);
+  background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--c-muted); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 1px;
+  border-color: var(--c-ink);
+}
+.field [aria-invalid="true"] { border-color: #B3261E; }
+.contact-form .btn { justify-self: start; border: none; cursor: pointer; font-family: inherit; }
+.form-status { font-size: var(--fs-small); color: var(--c-muted); min-height: 1.4em; }
+.form-status.is-error { color: #B3261E; }
+
+@media (min-width: 768px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+  .contact-form { padding: var(--s-5); }
+}
+@media (min-width: 1100px) {
+  .contact-inner { grid-template-columns: 1fr 1.3fr; gap: var(--s-7); align-items: start; }
+}
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--c-ink);
+  color: #fff;
+  padding-block: var(--s-7) var(--s-5);
+}
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.site-footer :focus-visible { outline-color: #fff; }
+.site-footer .logo-mark {
+  border-color: #fff;
+  background: linear-gradient(90deg, #fff 50%, transparent 50%);
+}
+.footer-inner {
+  display: grid;
+  gap: var(--s-5);
+  padding-bottom: var(--s-6);
+}
+.footer-brand { display: grid; gap: var(--s-3); max-width: 320px; }
+.footer-brand p { color: rgb(255 255 255 / .65); font-size: var(--fs-small); }
+.footer-nav ul, .footer-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.footer-nav ul { grid-template-columns: repeat(2, max-content); column-gap: var(--s-6); }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid rgb(255 255 255 / .15);
+  font-size: var(--fs-small);
+  color: rgb(255 255 255 / .65);
+}
+
+@media (min-width: 768px) {
+  .footer-inner { grid-template-columns: 2fr 1.5fr 1fr; align-items: start; }
+}

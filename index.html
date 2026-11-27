@@ -252,7 +252,7 @@
               <li>1 série de retouches</li>
               <li>Livraison en 5 jours ouvrés</li>
             </ul>
-            <a href="#contact" class="btn btn-secondary">Demander un devis</a>
+            <a href="#contact" data-plan="Essentiel" class="btn btn-secondary">Demander un devis</a>
           </li>
           <li class="plan plan-featured">
             <p class="plan-badge">Le plus demandé</p>
@@ -266,7 +266,7 @@
               <li>2 séries de retouches</li>
               <li>Livraison en 7 jours ouvrés</li>
             </ul>
-            <a href="#contact" class="btn btn-primary">Demander un devis</a>
+            <a href="#contact" data-plan="Collection" class="btn btn-primary">Demander un devis</a>
           </li>
           <li class="plan">
             <h3>Campagne</h3>
@@ -279,7 +279,7 @@
               <li>Retouches illimitées</li>
               <li>Planning sur mesure</li>
             </ul>
-            <a href="#contact" class="btn btn-secondary">Demander un devis</a>
+            <a href="#contact" data-plan="Campagne" class="btn btn-secondary">Demander un devis</a>
           </li>
         </ul>
 
@@ -342,7 +342,101 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="section-head contact-head">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Parlons de vos <span class="text-accent">produits</span>.</h2>
+          <p class="section-lead">Décrivez votre projet en quelques lignes : je vous réponds sous 24&nbsp;h avec une première proposition et un devis gratuit.</p>
+          <ul class="contact-direct">
+            <li><span>Email</span> <a href="mailto:contact@studioprisme.fr">contact@studioprisme.fr</a></li>
+            <li><span>Instagram</span> <a href="https://instagram.com/studioprisme" target="_blank" rel="noopener">@studioprisme</a></li>
+          </ul>
+        </div>
+
+        <!--
+          Envoi : sans data-endpoint, le formulaire ouvre la messagerie du visiteur
+          avec le message pré-rempli. Pour un envoi direct, renseigner par ex.
+          data-endpoint="https://formspree.io/f/XXXXXXX".
+        -->
+        <form class="contact-form" data-endpoint="" data-mailto="contact@studioprisme.fr" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Nom</label>
+              <input id="f-name" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-brand">Marque</label>
+              <input id="f-brand" name="marque" type="text" autocomplete="organization" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-sector">Secteur</label>
+              <select id="f-sector" name="secteur">
+                <option>Mode</option>
+                <option>Déco</option>
+                <option>Joaillerie</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-plan">Formule</label>
+              <select id="f-plan" name="formule">
+                <option>Je ne sais pas encore</option>
+                <option>Essentiel</option>
+                <option>Collection</option>
+                <option>Campagne</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-msg">Votre projet</label>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Produits concernés, quantité, usages prévus, délais…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          Studio Prisme
+        </a>
+        <p>Contenus IA pour marques de mode, de décoration et de joaillerie.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Plan du site">
+        <ul>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#vue-360">Vue 360°</a></li>
+          <li><a href="#offres">Offres</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <ul class="footer-social" aria-label="Réseaux sociaux">
+        <li><a href="https://instagram.com/studioprisme" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/company/studioprisme" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Studio Prisme</p>
+      <p><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></p>
+    </div>
+  </footer>
 
   <script src="script.js" defer></script>
 
