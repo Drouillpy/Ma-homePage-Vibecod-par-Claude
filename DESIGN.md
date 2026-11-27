@@ -38,7 +38,7 @@
 - **Titres** : `Space Grotesk` 700, avec un letter-spacing de -0.02em
 - **Texte** : `Inter` 400 / 500 / 600
 - Échelle fluide :
-  - `--fs-hero` : `clamp(2.5rem, 6vw + 1rem, 5.5rem)`
+  - `--fs-hero` : `clamp(2.5rem, 4vw + 1rem, 4.5rem)`
   - `--fs-h2` : `clamp(2rem, 3vw + 1rem, 3.5rem)`
   - `--fs-h3` : `1.375rem`
   - `--fs-body` : `1.0625rem` (17px), line-height 1.6
